@@ -272,8 +272,8 @@ export const certifications: AwardItem[] = [
       'Certified in Android application development covering Kotlin/Java, Jetpack components, SQLite, UI/UX design, and publishing workflows.',
     tier: 'cert',
     icon: Smartphone,
-    certificateImage: 'https://images.pexels.com/photos/3825529/pexels-photo-3825529.jpeg?auto=compress&cs=tinysrgb&w=800',
-    certificateUrl: '#',
+    certificateImage: '/certificates/android-studio-development.jpg',
+    certificateUrl: '/certificates/android-studio-development.pdf',
   },
   {
     title: 'Power BI',
@@ -283,8 +283,8 @@ export const certifications: AwardItem[] = [
       'Certified in Microsoft Power BI — interactive dashboards, DAX measures, data modelling, Power Query transformations, and business intelligence reporting.',
     tier: 'cert',
     icon: BarChart2,
-    certificateImage: 'https://images.pexels.com/photos/590016/pexels-photo-590016.jpeg?auto=compress&cs=tinysrgb&w=800',
-    certificateUrl: '#',
+    certificateImage: '/certificates/power-bi.jpg',
+    certificateUrl: '/certificates/power-bi.pdf',
   },
   {
     title: 'AI/ML Foundations',
@@ -294,7 +294,7 @@ export const certifications: AwardItem[] = [
       'Certified in AI and Machine Learning fundamentals — supervised/unsupervised learning, neural networks, model evaluation, Python (scikit-learn, TensorFlow), and practical data pipelines.',
     tier: 'cert',
     icon: BrainCircuit,
-    certificateImage: 'https://images.pexels.com/photos/2004161/pexels-photo-2004161.jpeg?auto=compress&cs=tinysrgb&w=800',
-    certificateUrl: '#',
+    certificateImage: '/certificates/ai-ml-foundations.jpg',
+    certificateUrl: '/certificates/ai-ml-foundations.pdf',
   },
 ];
