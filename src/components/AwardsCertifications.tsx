@@ -1,6 +1,6 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { BadgeCheck, RotateCcw, ExternalLink } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { RotateCcw, ExternalLink, X, Maximize2 } from 'lucide-react';
 import { awards, certifications, type AwardItem, type AwardTier } from '@/data/portfolio';
 import SectionHeading from '@/components/SectionHeading';
 import Carousel from '@/components/Carousel';
@@ -88,7 +88,15 @@ function AwardCard({ item, index }: { item: AwardItem; index: number }) {
 }
 
 /* ── Certification flip card (carousel) ── */
-function CertFlipCard({ item, index }: { item: AwardItem; index: number }) {
+function CertFlipCard({
+  item,
+  index,
+  onEnlarge,
+}: {
+  item: AwardItem;
+  index: number;
+  onEnlarge: (item: AwardItem) => void;
+}) {
   const [flipped, setFlipped] = useState(false);
   const s = tierStyles.cert;
 
@@ -142,8 +150,12 @@ function CertFlipCard({ item, index }: { item: AwardItem; index: number }) {
             <img
               src={item.certificateImage}
               alt={`${item.title} certificate`}
-              className="h-full w-full object-cover"
+              className="h-full w-full cursor-zoom-in object-cover"
               draggable={false}
+              onClick={(event) => {
+                event.stopPropagation();
+                onEnlarge(item);
+              }}
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center text-white/30">
@@ -179,6 +191,14 @@ function CertFlipCard({ item, index }: { item: AwardItem; index: number }) {
                   <ExternalLink size={14} />
                 </a>
               )}
+              {item.certificateImage && (
+                <span
+                  className="rounded-lg bg-white/10 p-2 text-white transition-colors hover:bg-white/20"
+                  aria-label="Enlarge certificate"
+                >
+                  <Maximize2 size={14} />
+                </span>
+              )}
               <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-2 text-xs font-medium text-white/80 transition-colors hover:bg-white/20">
                 <RotateCcw size={12} /> Back
               </span>
@@ -191,6 +211,24 @@ function CertFlipCard({ item, index }: { item: AwardItem; index: number }) {
 }
 
 export default function AwardsCertifications() {
+  const [selectedCertificate, setSelectedCertificate] = useState<AwardItem | null>(null);
+
+  useEffect(() => {
+    if (!selectedCertificate) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedCertificate(null);
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [selectedCertificate]);
+
   return (
     <section id="awards" className="relative mx-auto max-w-7xl px-6 py-28">
       <SectionHeading
@@ -242,7 +280,7 @@ export default function AwardsCertifications() {
 
         <Carousel itemWidth="w-[85%] sm:w-[340px] lg:w-[360px]">
           {certifications.map((c, i) => (
-            <CertFlipCard key={c.title} item={c} index={i} />
+            <CertFlipCard key={c.title} item={c} index={i} onEnlarge={setSelectedCertificate} />
           ))}
         </Carousel>
 
@@ -252,6 +290,35 @@ export default function AwardsCertifications() {
           </p>
         )}
       </div>
+
+      {selectedCertificate?.certificateImage && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-ink-950/90 p-4 backdrop-blur-md sm:p-8"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${selectedCertificate.title} certificate preview`}
+          onClick={() => setSelectedCertificate(null)}
+        >
+          <div
+            className="relative flex max-h-[92vh] max-w-5xl items-center justify-center"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <img
+              src={selectedCertificate.certificateImage}
+              alt={`${selectedCertificate.title} certificate enlarged`}
+              className="max-h-[82vh] max-w-full rounded-xl object-contain shadow-2xl ring-1 ring-white/15"
+            />
+            <button
+              type="button"
+              onClick={() => setSelectedCertificate(null)}
+              className="absolute -right-2 -top-2 rounded-full bg-white p-2 text-ink-950 shadow-lg transition-transform hover:scale-105"
+              aria-label="Close certificate preview"
+            >
+              <X size={18} />
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
