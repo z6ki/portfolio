@@ -43,8 +43,17 @@ const tierStyles: Record<
   },
 };
 
-/* ── Award card (grid, static) ── */
-function AwardCard({ item, index }: { item: AwardItem; index: number }) {
+/* ── Award card (grid, flip to certificate) ── */
+function AwardCard({
+  item,
+  index,
+  onEnlarge,
+}: {
+  item: AwardItem;
+  index: number;
+  onEnlarge: (item: AwardItem) => void;
+}) {
+  const [flipped, setFlipped] = useState(false);
   const s = tierStyles[item.tier];
   return (
     <motion.div
@@ -52,37 +61,50 @@ function AwardCard({ item, index }: { item: AwardItem; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.55, delay: index * 0.08 }}
-      whileHover={{ y: -5 }}
-      className={`group relative flex flex-col overflow-hidden rounded-2xl glass p-6 transition-all duration-300 ${s.ring} ${s.glow}`}
+      className="flip-scene h-full"
     >
-      <div
-        className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full blur-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{
-          background:
-            item.tier === 'gold'
-              ? 'rgba(251,191,36,0.12)'
-              : item.tier === 'silver'
-                ? 'rgba(203,213,225,0.10)'
-                : 'rgba(180,83,9,0.14)',
-        }}
-      />
-
-      <div className="flex items-start justify-between gap-3">
-        <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${s.iconBg} ring-1 ${s.ring}`}>
-          <item.icon className={s.iconColor} size={22} />
+      <button
+        type="button"
+        onClick={() => setFlipped((value) => !value)}
+        className={`flip-card relative h-full min-h-[280px] w-full rounded-2xl ${flipped ? 'flipped' : ''}`}
+        style={{ transformStyle: 'preserve-3d' }}
+        aria-label={flipped ? `Show ${item.title} details` : `Reveal ${item.title} certificate`}
+      >
+        <div className={`flip-face absolute inset-0 flex flex-col overflow-hidden rounded-2xl glass p-6 text-left ${s.ring} ${s.glow}`}>
+          <div className="flex items-start justify-between gap-3">
+            <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${s.iconBg} ring-1 ${s.ring}`}>
+              <item.icon className={s.iconColor} size={22} />
+            </div>
+            <span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest ${s.badge}`}>
+              {s.label}
+            </span>
+          </div>
+          <h3 className="mt-4 font-display text-base font-semibold leading-snug text-white">{item.title}</h3>
+          <p className="mt-1 text-xs font-medium text-white/50">{item.issuer}</p>
+          <p className="mt-3 text-sm leading-relaxed text-white/65">{item.description}</p>
+          <div className="mt-auto flex items-center justify-between border-t border-white/5 pt-4">
+            <span className="text-xs text-white/40">{item.date}</span>
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-accent-300"><RotateCcw size={12} /> Flip to view</span>
+          </div>
         </div>
-        <span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest ${s.badge}`}>
-          {s.label}
-        </span>
-      </div>
-
-      <h3 className="mt-4 font-display text-base font-semibold leading-snug text-white">{item.title}</h3>
-      <p className="mt-1 text-xs font-medium text-white/50">{item.issuer}</p>
-      <p className="mt-3 text-sm leading-relaxed text-white/65">{item.description}</p>
-
-      <div className="mt-auto flex items-center justify-between border-t border-white/5 pt-4">
-        <span className="text-xs text-white/40">{item.date}</span>
-      </div>
+        <div className={`flip-face flip-back absolute inset-0 overflow-hidden rounded-2xl glass ${s.ring}`}>
+          <img
+            src={item.certificateImage}
+            alt={`${item.title} certificate`}
+            className="h-full w-full cursor-zoom-in object-contain"
+            draggable={false}
+            onClick={(event) => {
+              event.stopPropagation();
+              onEnlarge(item);
+            }}
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4">
+            <p className="font-display text-sm font-semibold text-white">{item.title}</p>
+            <span className="rounded-lg bg-white/10 p-2 text-white"><Maximize2 size={14} /></span>
+          </div>
+        </div>
+      </button>
     </motion.div>
   );
 }
@@ -257,7 +279,7 @@ export default function AwardsCertifications() {
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {awards.map((a, i) => (
-            <AwardCard key={a.title} item={a} index={i} />
+            <AwardCard key={a.title} item={a} index={i} onEnlarge={setSelectedCertificate} />
           ))}
         </div>
       </div>

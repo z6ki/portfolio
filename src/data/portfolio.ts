@@ -242,6 +242,7 @@ export const awards: AwardItem[] = [
       'Highest tier of the My Stirling Award programme — recognising outstanding achievement in academic performance, leadership, volunteering, and extracurricular excellence.',
     tier: 'gold',
     icon: Trophy,
+    certificateImage: '/certificates/Gold%20Award.png',
   },
   {
     title: 'My Stirling Silver Award',
@@ -251,6 +252,7 @@ export const awards: AwardItem[] = [
       'Awarded for sustained contribution to university life, skill development, and demonstrated professional competencies beyond the classroom.',
     tier: 'silver',
     icon: Medal,
+    certificateImage: '/certificates/Silver%20Award.png',
   },
   {
     title: 'My Stirling Bronze Award',
@@ -260,6 +262,7 @@ export const awards: AwardItem[] = [
       'Foundation tier of the My Stirling Award, recognising active engagement in university programmes and initial leadership and volunteering activities.',
     tier: 'bronze',
     icon: Award,
+    certificateImage: '/certificates/Bronze%20Award.png',
   },
 ];
 
