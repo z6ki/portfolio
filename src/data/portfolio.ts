@@ -233,6 +233,9 @@ export interface AwardItem {
   certificateUrl?: string;
 }
 
+const certificatePath = (fileName: string) =>
+  `${import.meta.env.BASE_URL}certificates/${encodeURIComponent(fileName)}`;
+
 export const awards: AwardItem[] = [
   {
     title: 'My Stirling Gold Award',
@@ -242,7 +245,7 @@ export const awards: AwardItem[] = [
       'Highest tier of the My Stirling Award programme — recognising outstanding achievement in academic performance, leadership, volunteering, and extracurricular excellence.',
     tier: 'gold',
     icon: Trophy,
-    certificateImage: '/certificates/Gold%20Award.png',
+    certificateImage: certificatePath('Gold Award.png'),
   },
   {
     title: 'My Stirling Silver Award',
@@ -252,7 +255,7 @@ export const awards: AwardItem[] = [
       'Awarded for sustained contribution to university life, skill development, and demonstrated professional competencies beyond the classroom.',
     tier: 'silver',
     icon: Medal,
-    certificateImage: '/certificates/Silver%20Award.png',
+    certificateImage: certificatePath('Silver Award.png'),
   },
   {
     title: 'My Stirling Bronze Award',
@@ -262,7 +265,7 @@ export const awards: AwardItem[] = [
       'Foundation tier of the My Stirling Award, recognising active engagement in university programmes and initial leadership and volunteering activities.',
     tier: 'bronze',
     icon: Award,
-    certificateImage: '/certificates/Bronze%20Award.png',
+    certificateImage: certificatePath('Bronze Award.png'),
   },
 ];
 
@@ -275,8 +278,8 @@ export const certifications: AwardItem[] = [
       'Certified in Android application development covering Kotlin/Java, Jetpack components, SQLite, UI/UX design, and publishing workflows.',
     tier: 'cert',
     icon: Smartphone,
-    certificateImage: '/certificates/android-studio-development.jpg',
-    certificateUrl: '/certificates/android-studio-development.pdf',
+    certificateImage: certificatePath('android-studio-development.jpg'),
+    certificateUrl: certificatePath('android-studio-development.pdf'),
   },
   {
     title: 'Power BI',
@@ -286,8 +289,8 @@ export const certifications: AwardItem[] = [
       'Certified in Microsoft Power BI — interactive dashboards, DAX measures, data modelling, Power Query transformations, and business intelligence reporting.',
     tier: 'cert',
     icon: BarChart2,
-    certificateImage: '/certificates/power-bi.jpg',
-    certificateUrl: '/certificates/power-bi.pdf',
+    certificateImage: certificatePath('power-bi.jpg'),
+    certificateUrl: certificatePath('power-bi.pdf'),
   },
   {
     title: 'AI/ML Foundations',
@@ -297,7 +300,7 @@ export const certifications: AwardItem[] = [
       'Certified in AI and Machine Learning fundamentals — supervised/unsupervised learning, neural networks, model evaluation, Python (scikit-learn, TensorFlow), and practical data pipelines.',
     tier: 'cert',
     icon: BrainCircuit,
-    certificateImage: '/certificates/ai-ml-foundations.jpg',
-    certificateUrl: '/certificates/ai-ml-foundations.pdf',
+    certificateImage: certificatePath('ai-ml-foundations.jpg'),
+    certificateUrl: certificatePath('ai-ml-foundations.pdf'),
   },
 ];
