@@ -28,13 +28,13 @@ export const profile = {
   name: 'Mohamed Zaki',
   firstName: 'Mohamed',
   lastName: 'Zaki',
-  role: 'BSc Software Engineering Student & AI/ML Enthusiast',
-  tagline: 'Building intelligent systems at the intersection of software engineering, AI, and data.',
+  role: 'AI & Automation Intern',
+  tagline: 'Building automations, sales funnels and on-device AI at the intersection of software engineering and business.',
   location: 'Ras Al Khaimah, UAE',
   email: 'mohamedzaki786@icloud.com',
   phone: '+971-56-4978700',
-  bio: `BSc Software Engineering student at University of Stirling RAK. Interned at 4i Apps Solutions (IT & AI/ML), Net Carbon Vision (Machine Learning), and Team Bulk Carriers (Ship Operations & IT). Skilled in cloud computing, IT operations, and problem-solving.`,
-  bioSecondary: `Passionate about technology, innovation, and continuous learning. Built TensorFlow time-series models, privacy-first Android AI apps, and automated Excel reports. My Stirling Gold Award recipient.`,
+  bio: `BSc (Hons) Software Engineering, 2:1, University of Stirling RAK. AI & Automation Intern at AUGE 10X, building n8n workflows, Kajabi funnels and ActiveCampaign automations. Previously IT Sales & Marketing at Swift Bus App LLC, and machine learning intern at Net Carbon Vision.`,
+  bioSecondary: `Stirling Gold Award recipient. Built a Black Friday launch email programme (111 sends, all on time), 41 Kajabi checkouts, and a privacy-first Android AI app tested with 16 users.`,
   available: true,
   resumeUrl: '#',
 };
@@ -122,6 +122,18 @@ export const projects: Project[] = [
     accent: 'from-cyan-400 to-blue-500',
     year: '2024',
   },
+  {
+    title: 'AUGE Media Sorter',
+    description: 'Web app that sorts a team\'s photos and videos by product and use, finds duplicates, and sorts video clips into hook, body and CTA.',
+    longDescription:
+      'Built and launched for the AUGE team at sort.auge10x.com. Sorts photos and videos by product and use, finds duplicate files, sorts video clips into hook, body and CTA sections, and keeps a usage log. Access is limited to company sign-in.',
+    tags: ['Web app', 'Automation', 'Media sorting', 'Usage log'],
+    liveUrl: 'https://sort.auge10x.com',
+    githubUrl: 'https://sort.auge10x.com',
+    image: 'https://images.pexels.com/photos/1226398/pexels-photo-1226398.jpeg?auto=compress&cs=tinysrgb&w=900',
+    accent: 'from-violet-400 to-purple-600',
+    year: '2026',
+  },
 ];
 
 export interface Experience {
@@ -135,6 +147,32 @@ export interface Experience {
 
 export const experience: Experience[] = [
   {
+    role: 'AI & Automation Intern',
+    company: 'AUGE 10X, Ras Al Khaimah, UAE',
+    period: 'Sep 2026 – Present',
+    description: 'Automation, sales funnels and launch email for a live course business.',
+    highlights: [
+      'Ran Black Friday launch emails across ActiveCampaign, AWeber and Kajabi: 111 sends, about 3 million emails, all on time; email drove 30 of 69 orders',
+      'Built and redesigned 41 Kajabi checkouts and sales pages, including order bumps and upsell/downsell flows; 7 checkouts made €4,355 in sales',
+      'Built an order bump that sold 30 times (AED 3,256)',
+      'Built n8n abandoned-checkout reminders that won back 3 Black Friday orders (AED 1,389)',
+      'Built 19 automations (10 in n8n, 9 in ActiveCampaign) for launches, trials and purchase follow-up',
+      'Built and launched AUGE Media Sorter, a web app that sorts the team\'s photos and videos by product and use',
+    ],
+    current: true,
+  },
+  {
+    role: 'IT & Sales Marketing Assistant Manager',
+    company: 'Swift Bus App LLC, Dubai',
+    period: 'Sep 2025 – Aug 2026',
+    description: 'B2B sales and Meta ads for a UAE transport SaaS platform.',
+    highlights: [
+      'Ran Meta (Facebook/Instagram) click-to-WhatsApp campaigns that generated 100 operator conversations at AED 0.62 each',
+      'Negotiated with software, cloud and hardware vendors to reduce recurring operating costs',
+      'Passed client feedback to the engineering team to prioritise app features',
+    ],
+  },
+  {
     role: 'Machine Learning Intern',
     company: 'Net Carbon Vision, Dubai',
     period: 'May 2025 – Sep 2025',
@@ -144,7 +182,6 @@ export const experience: Experience[] = [
       'Conducted EDA and feature engineering on historical weather datasets',
       'Presented weekly demos to engineering sustainability teams',
     ],
-    current: true,
   },
   {
     role: 'IT & Dry Bulk Shipping Operations Intern',
@@ -199,8 +236,8 @@ export interface Stat {
 }
 
 export const stats: Stat[] = [
-  { label: 'Internships', value: '5', icon: Zap },
-  { label: 'Projects Built', value: '3+', icon: Layers },
+  { label: 'Internships', value: '6', icon: Zap },
+  { label: 'Projects Built', value: '4+', icon: Layers },
   { label: 'Languages Spoken', value: '6', icon: Globe },
   { label: 'Stirling Awards', value: '3', icon: Sparkles },
 ];
@@ -278,8 +315,6 @@ export const certifications: AwardItem[] = [
       'Certified in Android application development covering Kotlin/Java, Jetpack components, SQLite, UI/UX design, and publishing workflows.',
     tier: 'cert',
     icon: Smartphone,
-    certificateImage: certificatePath('android-studio-development.jpg'),
-    certificateUrl: certificatePath('android-studio-development.pdf'),
   },
   {
     title: 'Power BI',
@@ -289,8 +324,6 @@ export const certifications: AwardItem[] = [
       'Certified in Microsoft Power BI — interactive dashboards, DAX measures, data modelling, Power Query transformations, and business intelligence reporting.',
     tier: 'cert',
     icon: BarChart2,
-    certificateImage: certificatePath('power-bi.jpg'),
-    certificateUrl: certificatePath('power-bi.pdf'),
   },
   {
     title: 'AI/ML Foundations',
@@ -300,7 +333,5 @@ export const certifications: AwardItem[] = [
       'Certified in AI and Machine Learning fundamentals — supervised/unsupervised learning, neural networks, model evaluation, Python (scikit-learn, TensorFlow), and practical data pipelines.',
     tier: 'cert',
     icon: BrainCircuit,
-    certificateImage: certificatePath('ai-ml-foundations.jpg'),
-    certificateUrl: certificatePath('ai-ml-foundations.pdf'),
   },
 ];
