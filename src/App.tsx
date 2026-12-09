@@ -27,8 +27,8 @@ export default function App() {
         <Skills />
         <Projects />
         <Experience />
-        <CertificateMarquee />
         <AwardsCertifications />
+        <CertificateMarquee />
         <Contact />
       </main>
       <Footer />
