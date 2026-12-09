@@ -9,7 +9,7 @@ export default function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
 
   return (
-    <section id="work" className="relative mx-auto max-w-7xl px-6 py-28">
+    <section id="work" className="relative mx-auto max-w-7xl px-6 pt-10 pb-20 sm:pt-14 sm:pb-24">
       <SectionHeading
         eyebrow="Selected Work"
         title={

@@ -25,7 +25,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative mx-auto max-w-7xl px-6 py-28">
+    <section id="contact" className="relative mx-auto max-w-7xl px-6 pt-10 pb-20 sm:pt-14 sm:pb-24">
       <SectionHeading
         eyebrow="Contact"
         align="center"

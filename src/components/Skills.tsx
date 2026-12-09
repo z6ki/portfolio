@@ -15,7 +15,7 @@ export default function Skills() {
   const filtered = filter === 'all' ? skills : skills.filter((s) => s.category === filter);
 
   return (
-    <section id="skills" className="relative mx-auto max-w-7xl px-6 py-28">
+    <section id="skills" className="relative mx-auto max-w-7xl px-6 pt-10 pb-20 sm:pt-14 sm:pb-24">
       <SectionHeading
         eyebrow="Toolkit"
         title={

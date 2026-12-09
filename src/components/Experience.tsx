@@ -4,7 +4,7 @@ import SectionHeading from '@/components/SectionHeading';
 
 export default function Experience() {
   return (
-    <section id="experience" className="relative mx-auto max-w-5xl px-6 py-28">
+    <section id="experience" className="relative mx-auto max-w-5xl px-6 pt-10 pb-20 sm:pt-14 sm:pb-24">
       <SectionHeading
         eyebrow="Journey"
         title={
