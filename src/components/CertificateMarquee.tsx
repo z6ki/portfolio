@@ -7,12 +7,12 @@ export default function CertificateMarquee() {
   const track = [...items, ...items];
 
   return (
-    <section id="certificates" aria-label="Certificates" className="relative py-10 border-y border-white/5 overflow-hidden">
+    <section id="certificates" aria-label="Certificates" className="relative py-8 border-y border-white/5 overflow-hidden">
       <div className="mx-auto max-w-6xl px-6 mb-8">
         <p className="text-sm font-semibold uppercase tracking-widest text-accent-400">Certificates</p>
         <p className="text-white/60 mt-2 text-sm">Completed courses and certifications. Click any card to open the certificate.</p>
       </div>
-      <div className="group relative flex overflow-x-auto motion-reduce:overflow-x-auto [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+      <div className="group relative flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-reduce:overflow-x-auto [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
         <ul className="flex w-max gap-5 px-5 animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none">
           {track.map((c, i) => (
             <li key={`${c.title}-${i}`} aria-hidden={i >= items.length || undefined} className="shrink-0">

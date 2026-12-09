@@ -256,7 +256,7 @@ export default function AwardsCertifications() {
   }, [selectedCertificate]);
 
   return (
-    <section id="awards" className="relative mx-auto max-w-7xl px-6 py-28">
+    <section id="awards" className="relative mx-auto max-w-7xl px-6 pt-10 pb-20 sm:pt-14 sm:pb-28">
       <SectionHeading
         eyebrow="Recognition"
         title={
@@ -286,35 +286,6 @@ export default function AwardsCertifications() {
             <AwardCard key={a.title} item={a} index={i} onEnlarge={setSelectedCertificate} />
           ))}
         </div>
-      </div>
-
-      {/* Certifications — flip-card carousel */}
-      <div>
-        <motion.div
-          initial={{ opacity: 0, x: -12 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-6 flex items-center gap-3"
-        >
-          <span className="h-px flex-1 max-w-[40px] bg-accent-400/40" />
-          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-400/80">
-            Certifications <span className="text-white/30">— click to flip</span>
-          </h3>
-          <span className="h-px flex-1 bg-accent-400/10" />
-        </motion.div>
-
-        <Carousel itemWidth="w-[85%] sm:w-[340px] lg:w-[360px]">
-          {certifications.map((c, i) => (
-            <CertFlipCard key={c.title} item={c} index={i} onEnlarge={setSelectedCertificate} />
-          ))}
-        </Carousel>
-
-        {certifications.length > 0 && (
-          <p className="mt-3 text-center text-xs text-white/35">
-            {certifications.length} certification{certifications.length > 1 ? 's' : ''} — drag or use arrows to browse
-          </p>
-        )}
       </div>
 
       {selectedCertificate?.certificateImage && (
