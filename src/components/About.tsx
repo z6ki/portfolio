@@ -57,12 +57,14 @@ export default function About() {
                 </dd>
               </div>
             </dl>
-            <a
-              href={profile.resumeUrl}
-              className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-white/5 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              Download Resume
-            </a>
+            {profile.resumeUrl !== '#' && (
+              <a
+                href={profile.resumeUrl}
+                className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-white/5 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                Download Resume
+              </a>
+            )}
           </div>
         </motion.div>
       </div>

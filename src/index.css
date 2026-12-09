@@ -2,6 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme: dark by default; follows the device setting when it asks for light. */
+:root {
+  color-scheme: dark light;
+  --ink-950: 5 6 10;
+  --ink-900: 10 12 20;
+  --ink-800: 17 20 31;
+  --ink-700: 26 30 46;
+  --ink-600: 38 43 64;
+  --white: 230 233 242;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --ink-950: 250 251 253;
+    --ink-900: 241 245 249;
+    --ink-800: 232 238 245;
+    --ink-700: 218 225 235;
+    --ink-600: 200 210 224;
+    --white: 15 20 30;
+  }
+}
+
 @layer base {
   * {
     margin: 0;
@@ -13,14 +35,14 @@
   }
   body {
     font-family: 'Space Grotesk', system-ui, sans-serif;
-    background-color: #05060a;
-    color: #e6e9f2;
+    background-color: rgb(var(--ink-950));
+    color: rgb(var(--white));
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
     background: rgba(34, 205, 255, 0.3);
-    color: #fff;
+    color: rgb(var(--ink-950));
   }
 }
 
@@ -37,13 +59,13 @@
     animation: gradient 8s ease infinite;
   }
   .glass {
-    background: rgba(17, 20, 31, 0.6);
+    background: rgb(var(--ink-800) / 0.6);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(94, 224, 255, 0.08);
   }
   .glass-strong {
-    background: rgba(10, 12, 20, 0.85);
+    background: rgb(var(--ink-900) / 0.85);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(94, 224, 255, 0.12);
@@ -63,20 +85,20 @@
   .input {
     width: 100%;
     border-radius: 0.75rem;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgb(var(--white) / 0.04);
+    border: 1px solid rgb(var(--white) / 0.08);
     padding: 0.75rem 1rem;
-    color: #e6e9f2;
+    color: rgb(var(--white));
     font-size: 0.9rem;
     transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
   }
   .input::placeholder {
-    color: rgba(255, 255, 255, 0.3);
+    color: rgb(var(--white) / 0.3);
   }
   .input:focus {
     outline: none;
     border-color: rgba(34, 205, 255, 0.5);
-    background: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--white) / 0.06);
     box-shadow: 0 0 0 3px rgba(34, 205, 255, 0.12);
   }
 
@@ -114,12 +136,12 @@
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #05060a;
+  background: rgb(var(--ink-950));
 }
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #22cdff, #0891b2);
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #5fe0ff;
+  background: #22cdff;
 }

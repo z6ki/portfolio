@@ -6,6 +6,7 @@ import Skills from '@/components/Skills';
 import Projects from '@/components/Projects';
 import Experience from '@/components/Experience';
 import AwardsCertifications from '@/components/AwardsCertifications';
+import CertificateMarquee from '@/components/CertificateMarquee';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 
@@ -26,6 +27,7 @@ export default function App() {
         <Skills />
         <Projects />
         <Experience />
+        <CertificateMarquee />
         <AwardsCertifications />
         <Contact />
       </main>

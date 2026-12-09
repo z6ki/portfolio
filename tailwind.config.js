@@ -9,12 +9,13 @@ export default {
       },
       colors: {
         ink: {
-          950: '#05060a',
-          900: '#0a0c14',
-          800: '#11141f',
-          700: '#1a1e2e',
-          600: '#262b40',
+          950: 'rgb(var(--ink-950) / <alpha-value>)',
+          900: 'rgb(var(--ink-900) / <alpha-value>)',
+          800: 'rgb(var(--ink-800) / <alpha-value>)',
+          700: 'rgb(var(--ink-700) / <alpha-value>)',
+          600: 'rgb(var(--ink-600) / <alpha-value>)',
         },
+        white: 'rgb(var(--white) / <alpha-value>)',
         accent: {
           50: '#e6fbff',
           100: '#ccf6ff',
@@ -34,6 +35,7 @@ export default {
         'float-slow': 'float 8s ease-in-out infinite',
         'gradient': 'gradient 8s ease infinite',
         'shimmer': 'shimmer 2.5s linear infinite',
+        'marquee': 'marquee 40s linear infinite',
       },
       keyframes: {
         float: {
@@ -43,6 +45,10 @@ export default {
         gradient: {
           '0%, 100%': { backgroundPosition: '0% 50%' },
           '50%': { backgroundPosition: '100% 50%' },
+        },
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
         },
         shimmer: {
           '0%': { backgroundPosition: '-200% 0' },
