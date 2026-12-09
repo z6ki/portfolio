@@ -7,7 +7,7 @@ export default function CertificateMarquee() {
   const track = [...items, ...items];
 
   return (
-    <section id="certificates" aria-label="Certificates" className="relative py-16 border-y border-white/5 overflow-hidden">
+    <section id="certificates" aria-label="Certificates" className="relative py-10 border-y border-white/5 overflow-hidden">
       <div className="mx-auto max-w-6xl px-6 mb-8">
         <p className="text-sm font-semibold uppercase tracking-widest text-accent-400">Certificates</p>
         <p className="text-white/60 mt-2 text-sm">Completed courses and certifications. Click any card to open the certificate.</p>

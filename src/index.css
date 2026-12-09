@@ -145,3 +145,7 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #22cdff;
 }
+
+/* Award title colours: brighter on dark, deeper on light */
+.award-gold{color:#facc15}.award-silver{color:#cbd5e1}.award-bronze{color:#fb923c}
+@media (prefers-color-scheme: light){.award-gold{color:#a16207}.award-silver{color:#475569}.award-bronze{color:#c2410c}}

@@ -7,7 +7,7 @@ import Carousel from '@/components/Carousel';
 
 const tierStyles: Record<
   AwardTier,
-  { ring: string; glow: string; badge: string; iconBg: string; iconColor: string; label: string }
+  { ring: string; glow: string; badge: string; iconBg: string; iconColor: string; label: string; titleColor: string }
 > = {
   gold: {
     ring: 'ring-1 ring-yellow-400/40',
@@ -16,6 +16,7 @@ const tierStyles: Record<
     iconBg: 'bg-gradient-to-br from-yellow-400/20 to-amber-500/10',
     iconColor: 'text-yellow-400',
     label: 'Gold',
+    titleColor: 'award-gold',
   },
   silver: {
     ring: 'ring-1 ring-slate-300/30',
@@ -24,6 +25,7 @@ const tierStyles: Record<
     iconBg: 'bg-gradient-to-br from-slate-300/20 to-slate-400/10',
     iconColor: 'text-slate-300',
     label: 'Silver',
+    titleColor: 'award-silver',
   },
   bronze: {
     ring: 'ring-1 ring-orange-700/40',
@@ -32,6 +34,7 @@ const tierStyles: Record<
     iconBg: 'bg-gradient-to-br from-orange-700/20 to-amber-800/10',
     iconColor: 'text-orange-400',
     label: 'Bronze',
+    titleColor: 'award-bronze',
   },
   cert: {
     ring: 'ring-1 ring-accent-400/25',
@@ -40,6 +43,7 @@ const tierStyles: Record<
     iconBg: 'bg-gradient-to-br from-accent-400/15 to-accent-600/10',
     iconColor: 'text-accent-300',
     label: 'Certified',
+    titleColor: 'text-white',
   },
 };
 
@@ -79,7 +83,7 @@ function AwardCard({
               {s.label}
             </span>
           </div>
-          <h3 className="mt-4 font-display text-base font-semibold leading-snug text-white">{item.title}</h3>
+          <h3 className={`mt-4 font-display text-base font-bold leading-snug ${s.titleColor}`}>{item.title}</h3>
           <p className="mt-1 text-xs font-medium text-white/50">{item.issuer}</p>
           <p className="mt-3 text-sm leading-relaxed text-white/65">{item.description}</p>
           <div className="mt-auto flex items-center justify-between border-t border-white/5 pt-4">
@@ -152,7 +156,7 @@ function CertFlipCard({
             </span>
           </div>
 
-          <h3 className="mt-4 font-display text-base font-semibold leading-snug text-white">{item.title}</h3>
+          <h3 className={`mt-4 font-display text-base font-bold leading-snug ${s.titleColor}`}>{item.title}</h3>
           <p className="mt-1 text-xs font-medium text-white/50">{item.issuer}</p>
           <p className="mt-3 text-sm leading-relaxed text-white/65">{item.description}</p>
 
