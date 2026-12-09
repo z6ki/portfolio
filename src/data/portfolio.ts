@@ -78,8 +78,8 @@ export interface Project {
   description: string;
   longDescription: string;
   tags: string[];
-  liveUrl: string;
-  githubUrl: string;
+  liveUrl?: string;
+  githubUrl?: string;
   image: string;
   accent: string;
   year: string;
@@ -92,7 +92,6 @@ export const projects: Project[] = [
     longDescription:
       'Built a privacy-first Android outfit recommendation app with on-device garment detection, skin tone analysis, and body-shape estimation. Used YOLO/TensorFlow Lite, MediaPipe, and ML Kit for local image processing. Implemented rule-based skin tone analysis and seasonal palette matching without cloud dependency. Evaluated with 16 users, achieving a mean SUS score of 82.97.',
     tags: ['Android', 'TensorFlow Lite', 'YOLO', 'MediaPipe', 'ML Kit', 'SQLite', 'Kotlin'],
-    liveUrl: 'https://github.com/z6ki/SnapStyleAI',
     githubUrl: 'https://github.com/z6ki/SnapStyleAI',
     image: 'https://images.pexels.com/photos/934070/pexels-photo-934070.jpeg?auto=compress&cs=tinysrgb&w=900',
     accent: 'from-pink-400 to-rose-500',
@@ -104,7 +103,6 @@ export const projects: Project[] = [
     longDescription:
       'Java Swing 2D platformer featuring animated player and enemies, tilemap levels, and gravity/collision detection. Includes parallax cloud scrolling, sound effects and BGM, and a modular OOP architecture across 2 complete levels. Full keyboard controls with a zip download available in the repo. Demonstrates game logic, Java Swing graphics, and event handling.',
     tags: ['Java', 'Java Swing', 'Game Dev', 'OOP', 'Physics Engine'],
-    liveUrl: 'https://github.com/z6ki/StirlingSamurai',
     githubUrl: 'https://github.com/z6ki/StirlingSamurai',
     image: 'https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&w=900',
     accent: 'from-amber-400 to-orange-500',
@@ -116,7 +114,6 @@ export const projects: Project[] = [
     longDescription:
       'Full CRUD diary app with ViewPager2 tabs (Date/Entry/View), SQLite database, and search/sort functionality. Features an image picker with internal storage upload and display, and landscape-responsive layouts. Built with modern Android architecture: fragments, RecyclerView, and responsive UI design. University of Stirling project showcasing mobile development proficiency.',
     tags: ['Android', 'Kotlin', 'SQLite', 'RecyclerView', 'ViewPager2'],
-    liveUrl: 'https://github.com/z6ki/Android-Diary-App',
     githubUrl: 'https://github.com/z6ki/Android-Diary-App',
     image: 'https://images.pexels.com/photos/1226398/pexels-photo-1226398.jpeg?auto=compress&cs=tinysrgb&w=900',
     accent: 'from-cyan-400 to-blue-500',
@@ -129,7 +126,6 @@ export const projects: Project[] = [
       'Built and launched for the AUGE team at sort.auge10x.com. Sorts photos and videos by product and use, finds duplicate files, sorts video clips into hook, body and CTA sections, and keeps a usage log. Access is limited to company sign-in.',
     tags: ['Web app', 'Automation', 'Media sorting', 'Usage log'],
     liveUrl: 'https://sort.auge10x.com',
-    githubUrl: 'https://sort.auge10x.com',
     image: 'https://images.pexels.com/photos/1226398/pexels-photo-1226398.jpeg?auto=compress&cs=tinysrgb&w=900',
     accent: 'from-violet-400 to-purple-600',
     year: '2026',

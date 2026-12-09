@@ -124,22 +124,26 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent-400 to-accent-600 px-5 py-3 text-sm font-semibold text-ink-950 transition-transform hover:scale-105"
-            >
-              Live Demo <ArrowUpRight size={15} />
-            </a>
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl glass px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              <Github size={15} /> Code
-            </a>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent-400 to-accent-600 px-5 py-3 text-sm font-semibold text-ink-950 transition-transform hover:scale-105"
+              >
+                Live Demo <ArrowUpRight size={15} />
+              </a>
+            )}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl glass px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                <Github size={15} /> Code
+              </a>
+            )}
           </div>
         </div>
       </motion.div>
