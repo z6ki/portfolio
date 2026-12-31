@@ -1,6 +1,6 @@
 import { useRef, useMemo } from 'react';
 import { Canvas, useFrame, type MeshProps } from '@react-three/fiber';
-import { Float, Stars, Environment, MeshDistortMaterial, MeshTransmissionMaterial } from '@react-three/drei';
+import { Float, Stars, Environment, Lightformer, MeshDistortMaterial, MeshTransmissionMaterial } from '@react-three/drei';
 import * as THREE from 'three';
 
 function SpinningIcosahedron() {
@@ -144,7 +144,12 @@ export default function Scene3D() {
       <SmallOctahedron position={[3.1, 1.9, -1]} scale={0.7} />
       <ParticleField />
       <Stars radius={50} depth={30} count={1200} factor={4} saturation={0} fade speed={1} />
-      <Environment preset="city" />
+      {/* Built in the browser: a preset would download its HDR from a third-party host. */}
+      <Environment resolution={128}>
+        <Lightformer intensity={3} position={[0, 5, -4]} scale={[10, 4, 1]} />
+        <Lightformer intensity={2} color="#22cdff" position={[-6, 0, 2]} scale={[4, 8, 1]} />
+        <Lightformer intensity={2} color="#fbbf24" position={[6, -1, 2]} scale={[4, 6, 1]} />
+      </Environment>
     </Canvas>
   );
 }

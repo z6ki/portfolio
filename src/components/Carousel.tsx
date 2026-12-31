@@ -46,7 +46,6 @@ export default function Carousel({ children, itemWidth, gap = 24 }: CarouselProp
     const el = trackRef.current;
     if (!el) return;
     drag.current = { active: true, startX: e.clientX, startScroll: el.scrollLeft, moved: 0 };
-    el.setPointerCapture(e.pointerId);
   };
 
   const onPointerMove = (e: React.PointerEvent) => {
@@ -55,13 +54,17 @@ export default function Carousel({ children, itemWidth, gap = 24 }: CarouselProp
     if (!el) return;
     const dx = e.clientX - drag.current.startX;
     drag.current.moved = Math.abs(dx);
+    if (drag.current.moved < 6) return;
+    // Capture only once a drag starts: capturing on press sends the click to the track, not the card.
+    if (!el.hasPointerCapture(e.pointerId)) el.setPointerCapture(e.pointerId);
     el.scrollLeft = drag.current.startScroll - dx;
   };
 
   const onPointerUp = (e: React.PointerEvent) => {
     if (!drag.current.active) return;
     drag.current.active = false;
-    trackRef.current?.releasePointerCapture(e.pointerId);
+    const el = trackRef.current;
+    if (el?.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
   };
 
   return (

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Github, X } from 'lucide-react';
+import { ArrowUpRight, FileText, Github, X } from 'lucide-react';
 import { projects, type Project } from '@/data/portfolio';
 import SectionHeading from '@/components/SectionHeading';
 import Carousel from '@/components/Carousel';
@@ -17,7 +17,7 @@ export default function Projects() {
             Projects I'm <span className="text-gradient">proud of</span>
           </>
         }
-        subtitle="A selection of products and experiments spanning AI apps, game development, and mobile engineering."
+        subtitle="A selection of products and experiments spanning web, automation, AI apps, game development, and mobile engineering."
       />
 
       <Carousel itemWidth="w-[85%] sm:w-[360px] lg:w-[380px]">
@@ -131,7 +131,17 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent-400 to-accent-600 px-5 py-3 text-sm font-semibold text-ink-950 transition-transform hover:scale-105"
               >
-                Live Demo <ArrowUpRight size={15} />
+                Visit site <ArrowUpRight size={15} />
+              </a>
+            )}
+            {project.paperUrl && (
+              <a
+                href={project.paperUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl glass px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                <FileText size={15} /> Read the paper
               </a>
             )}
             {project.githubUrl && (

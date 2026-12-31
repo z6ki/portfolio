@@ -23,7 +23,7 @@ export default function Skills() {
             Technologies I <span className="text-gradient">build with</span>
           </>
         }
-        subtitle="A curated stack honed across 40+ shipped projects — from immersive 3D interfaces to resilient backends."
+        subtitle="The languages, AI tools and platforms I use across my projects and roles."
       />
 
       {/* filters */}
