@@ -4,24 +4,23 @@ import { Mail, Send, MapPin, Phone, CheckCircle2, AlertCircle } from 'lucide-rea
 import { profile, socials } from '@/data/portfolio';
 import SectionHeading from '@/components/SectionHeading';
 
-type Status = 'idle' | 'loading' | 'success' | 'error';
+type Status = 'idle' | 'success' | 'error';
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
   const [form, setForm] = useState({ name: '', email: '', message: '' });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.email || !form.message) {
       setStatus('error');
       return;
     }
-    setStatus('loading');
-    // Simulated submit — wire to an edge function or email service later.
-    await new Promise((r) => setTimeout(r, 1100));
+    // The site has no backend, so hand the message to the visitor's own email app.
+    const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
+    const body = encodeURIComponent(`${form.message}\n\n${form.name}\n${form.email}`);
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
     setStatus('success');
-    setForm({ name: '', email: '', message: '' });
-    setTimeout(() => setStatus('idle'), 4000);
   };
 
   return (
@@ -143,10 +142,9 @@ export default function Contact() {
 
           <button
             type="submit"
-            disabled={status === 'loading'}
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent-400 to-accent-600 px-6 py-3.5 text-sm font-semibold text-ink-950 transition-transform hover:scale-[1.02] disabled:opacity-60"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent-400 to-accent-600 px-6 py-3.5 text-sm font-semibold text-ink-950 transition-transform hover:scale-[1.02]"
           >
-            {status === 'loading' ? 'Sending...' : 'Send message'}
+            Write email
             <Send size={15} />
           </button>
 
@@ -156,7 +154,7 @@ export default function Contact() {
               animate={{ opacity: 1, y: 0 }}
               className="mt-4 inline-flex items-center gap-2 text-sm text-emerald-400"
             >
-              <CheckCircle2 size={16} /> Thanks! Your message has been queued. I'll reply soon.
+              <CheckCircle2 size={16} className="shrink-0" /> Your email app should now be open. Press send there, or write to {profile.email}.
             </motion.p>
           )}
           {status === 'error' && (

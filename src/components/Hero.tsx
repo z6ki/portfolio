@@ -2,6 +2,7 @@ import { Suspense, lazy } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, Sparkles, MapPin } from 'lucide-react';
 import { profile, socials } from '@/data/portfolio';
+import ErrorBoundary from '@/components/ErrorBoundary';
 
 const Scene3D = lazy(() => import('@/components/Scene3D'));
 
@@ -19,9 +20,11 @@ export default function Hero() {
     <section id="home" className="relative min-h-screen w-full overflow-hidden">
       {/* 3D background */}
       <div className="absolute inset-0">
-        <Suspense fallback={<div className="absolute inset-0 bg-gradient-to-b from-ink-900 to-ink-950" />}>
-          <Scene3D />
-        </Suspense>
+        <ErrorBoundary fallback={<div className="absolute inset-0 bg-gradient-to-b from-ink-900 to-ink-950" />}>
+          <Suspense fallback={<div className="absolute inset-0 bg-gradient-to-b from-ink-900 to-ink-950" />}>
+            <Scene3D />
+          </Suspense>
+        </ErrorBoundary>
       </div>
 
       {/* gradient overlays */}

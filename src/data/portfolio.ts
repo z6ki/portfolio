@@ -28,13 +28,13 @@ export const profile = {
   name: 'Mohamed Zaki',
   firstName: 'Mohamed',
   lastName: 'Zaki',
-  role: 'AI & Automation Intern',
+  role: 'Software Engineer, AI & Automation',
   tagline: 'Building automations, sales funnels and on-device AI at the intersection of software engineering and business.',
   location: 'Ras Al Khaimah, UAE',
   email: 'mohamedzaki786@icloud.com',
   phone: '+971-56-4978700',
-  bio: `BSc (Hons) Software Engineering, 2:1, University of Stirling RAK. AI & Automation Intern at AUGE 10X, building n8n workflows, Kajabi funnels and ActiveCampaign automations. Previously IT Sales & Marketing at Swift Bus App LLC, and machine learning intern at Net Carbon Vision.`,
-  bioSecondary: `Stirling Gold Award recipient. Built a Black Friday launch email programme (111 sends, all on time), 41 Kajabi checkouts, and a privacy-first Android AI app tested with 16 users.`,
+  bio: `BSc (Hons) Software Engineering, 2:1, University of Stirling RAK. Experience includes Marketing and Automation Manager at Swift Bus App LLC, plus internships at AUGE 10X (n8n workflows, Kajabi funnels and ActiveCampaign automations) and Net Carbon Vision (machine learning).`,
+  bioSecondary: `Stirling Gold Award recipient. Built a Black Friday launch email programme (111 sends, all on time), 41 Kajabi checkouts, and a privacy-first Android AI app tested with 16 users and published as a first-author IEEE conference paper.`,
   available: true,
   resumeUrl: '#',
 };
@@ -80,6 +80,7 @@ export interface Project {
   tags: string[];
   liveUrl?: string;
   githubUrl?: string;
+  paperUrl?: string;
   image: string;
   accent: string;
   year: string;
@@ -87,12 +88,23 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: 'WatchTime.AH',
+    description: 'Website, marketing, full tracking and automation for a UAE watch retailer.',
+    longDescription:
+      'Completed project for WatchTime.AH, a watch retailer in the UAE. Covers the website, with a browsable collection, a watch-finder quiz, WhatsApp enquiries and a sell-your-watch form, plus marketing, full tracking and automation. Tracking runs on Google Analytics 4, Microsoft Clarity and Meta Pixel, with a cookie consent choice for visitors.',
+    tags: ['Tracking', 'Automation', 'PHP', 'MySQL', 'GA4', 'Microsoft Clarity', 'Meta Pixel'],
+    liveUrl: 'https://watchtimeah.com',
+    image: `${import.meta.env.BASE_URL}projects/watchtime.jpg`,
+    accent: 'from-amber-300 to-yellow-600',
+    year: '2026',
+  },
+  {
     title: 'SnapStyle.ai',
     description: 'Privacy-first Android AI outfit recommendation system with on-device garment detection and skin-tone analysis.',
     longDescription:
-      'Built a privacy-first Android outfit recommendation app with on-device garment detection, skin tone analysis, and body-shape estimation. Used YOLO/TensorFlow Lite, MediaPipe, and ML Kit for local image processing. Implemented rule-based skin tone analysis and seasonal palette matching without cloud dependency. Evaluated with 16 users, achieving a mean SUS score of 82.97.',
+      'Built a privacy-first Android outfit recommendation app with on-device garment detection, and skin tone analysis. Used YOLO/TensorFlow Lite, MediaPipe, and ML Kit for local image processing. Implemented rule-based skin tone analysis and seasonal palette matching without cloud dependency. Evaluated with 16 users, achieving a mean SUS score of 82.97. Published as a first-author paper at ICOSEC 2026 on IEEE Xplore.',
     tags: ['Android', 'TensorFlow Lite', 'YOLO', 'MediaPipe', 'ML Kit', 'SQLite', 'Kotlin'],
-    githubUrl: 'https://github.com/z6ki/SnapStyleAI',
+    paperUrl: 'https://ieeexplore.ieee.org/document/11735737',
     image: 'https://images.pexels.com/photos/934070/pexels-photo-934070.jpeg?auto=compress&cs=tinysrgb&w=900',
     accent: 'from-pink-400 to-rose-500',
     year: '2025',
@@ -145,7 +157,7 @@ export const experience: Experience[] = [
   {
     role: 'AI & Automation Intern',
     company: 'AUGE 10X, Ras Al Khaimah, UAE',
-    period: 'Sep 2026 – Present',
+    period: 'Sep 2026 – Dec 2026',
     description: 'Automation, sales funnels and launch email for a live course business.',
     highlights: [
       'Ran Black Friday launch emails across ActiveCampaign, AWeber and Kajabi: 111 sends, about 3 million emails, all on time; email drove 30 of 69 orders',
@@ -155,10 +167,9 @@ export const experience: Experience[] = [
       'Built 19 automations (10 in n8n, 9 in ActiveCampaign) for launches, trials and purchase follow-up',
       'Built and launched AUGE Media Sorter, a web app that sorts the team\'s photos and videos by product and use',
     ],
-    current: true,
   },
   {
-    role: 'IT & Sales Marketing Assistant Manager',
+    role: 'Marketing and Automation Manager',
     company: 'Swift Bus App LLC, Dubai',
     period: 'Sep 2025 – Aug 2026',
     description: 'B2B sales and Meta ads for a UAE transport SaaS platform.',
@@ -233,7 +244,7 @@ export interface Stat {
 
 export const stats: Stat[] = [
   { label: 'Internships', value: '6', icon: Zap },
-  { label: 'Projects Built', value: '4+', icon: Layers },
+  { label: 'Projects Built', value: '5+', icon: Layers },
   { label: 'Languages Spoken', value: '6', icon: Globe },
   { label: 'Stirling Awards', value: '3', icon: Sparkles },
 ];
